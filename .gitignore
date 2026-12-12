@@ -1,0 +1,5 @@
+gen/
+research/
+assets/audio/*.json
+.DS_Store
+.blobcache.json
