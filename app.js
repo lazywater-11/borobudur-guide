@@ -74,8 +74,8 @@
   /* ---------------- routing ---------------- */
   function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id)); }
   function route() {
-    const m = location.hash.match(/^#c(\d+)/);
-    if (m) { const i = order.indexOf('c' + m[1].padStart(2, '0')); if (i >= 0) return openCard(i, false, true); }
+    const i = order.indexOf(location.hash.slice(1));
+    if (i >= 0) return openCard(i, false, true);
     if (location.hash === '#credits') return showCredits();
     goHome(true);
   }

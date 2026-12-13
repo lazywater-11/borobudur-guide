@@ -31,7 +31,7 @@ self.addEventListener('install', (e) => e.waitUntil((async () => {{
   self.skipWaiting();
 }})()));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {{
-  for (const k of await caches.keys()) if (k !== V) await caches.delete(k); await self.clients.claim();
+  for (const k of await caches.keys()) if (k.startsWith('bb-') && k !== V) await caches.delete(k); await self.clients.claim();
 }})()));
 self.addEventListener('fetch', (e) => {{
   const url = new URL(e.request.url); if (url.origin !== location.origin) return;
